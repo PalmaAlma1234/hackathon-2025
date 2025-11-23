@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KazKids — Educational Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hackathon.css">
+</head>
+<body>
+  <div class="bg-animate"></div>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🌟</div>
+        <div>
+          <h1>KazKids</h1>
+          <p class="tag">Knowledge, Culture & Money — playful learning for 10–16</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="switch">
+          <input id="darkToggle" type="checkbox" aria-label="Toggle dark mode">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="quiz" role="tab">🪆 Cultural Quiz</button>
+      <button class="tab" data-tab="finance" role="tab">💰 Financial Simulator</button>
+      <button class="tab" data-tab="cinema" role="tab">🎬 Cinema Club</button>
+    </nav>
+
+    <main class="main">
+      <!-- игра -->
+      <section id="quiz" class="panel active" role="tabpanel">
+        <div class="panel-inner">
+          <div class="card">
+            <h2>Culture Quiz — Test your Kazakh knowledge</h2>
+            <div id="quizArea">
+              <div id="quizHeader" class="quiz-header">
+                <div id="qnum">Question 1 / 20</div>
+                <div id="progressWrap"><div id="progressBar"></div></div>
+              </div>
+              <div id="question" class="question">Loading...</div>
+              <div id="answers" class="answers"></div>
+              <div class="quiz-footer">
+                <div id="feedback" class="feedback"></div>
+                <button id="nextBtn" class="btn">Next</button>
+              </div>
+            </div>
+            <div id="quizResults" class="results hidden">
+              <h3>Results</h3>
+              <p id="scoreText"></p>
+              <div class="celebrate" id="celebrate">🎉</div>
+              <button id="retryQuiz" class="btn secondary">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- финанс -->
+      <section id="finance" class="panel" role="tabpanel">
+        <div class="panel-inner">
+          <div class="card">
+            <h2>Financial Literacy Simulator</h2>
+            <p class="muted">Start with <strong>10,000₸</strong>. Make smart choices, earn achievements, and watch your balance!</p>
+            <div class="balance-row">
+              <div class="balance-card">
+                <div class="label">Balance</div>
+                <div id="balance" class="balance">10,000₸</div>
+              </div>
+              <div class="achievements">
+                <div class="label">Achievements</div>
+                <div id="achList" class="ach-list"></div>
+              </div>
+            </div>
+            <canvas id="balanceChart" height="120"></canvas>
+
+            <div id="scenarioArea" class="scenario-area">
+              <div id="scenarioText" class="scenario-text"></div>
+              <div id="scenarioChoices" class="answers"></div>
+              <div id="scenarioFeedback" class="feedback"></div>
+            </div>
+            <div class="finance-controls">
+              <button id="prevScenario" class="btn">Prev</button>
+              <button id="nextScenario" class="btn">Next</button>
+              <button id="resetFinance" class="btn secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--кино-->
+      <section id="cinema" class="panel" role="tabpanel">
+        <div class="panel-inner">
+          <div class="card">
+            <h2>Cinema Club — Kazakh films </h2>
+            <div class="cinema-controls">
+              <input id="searchMovie" placeholder="Search title or year..."/>
+              <select id="filterRating"><option value="all
+                ">All ratings</option><option value="5">5★</option><option value="4">4★+</option><option value="3">3★+</option></select>
+            </div>
+            <div id="movieGrid" class="movie-grid"></div>
+
+            <div id="reviewModal" class="modal hidden">
+              <div class="modal-card">
+                <h3>Write a review</h3>
+                <input id="revName" placeholder="Your name" />
+                <select id="revRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+                <textarea id="revText" placeholder="Write your review..."></textarea>
+                <div class="modal-actions">
+                  <button id="submitReview" class="btn">Submit</button>
+                  <button id="closeRev" class="btn secondary">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© KazKids — For curious Kazakh kids * Made from Almansur,Shyryn and Ernur 💛💙</footer>
+  </div>
+
+  <script src="hackathon.js" defer></script>
+</body>
+</html>
